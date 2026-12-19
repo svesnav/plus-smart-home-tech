@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: collector
+
+collector:
+  kafka:
+    producer:
+      properties:
+        bootstrap.servers: localhost:9092
+        key.serializer: org.apache.kafka.common.serialization.StringSerializer
+        value.serializer: ru.yandex.practicum.kafka.serializer.GeneralAvroSerializer
+      topics:
+        SENSORS_EVENTS: telemetry.sensors.v1
+        HUBS_EVENTS: telemetry.hubs.v1
